@@ -1,8 +1,10 @@
 <template>
     <header>
         <div class="mb-5 d-flex align-items-center enter" style="--i: 0">
-            <NuxtImg format="webp" src="/img/profile.png" width="44" height="44" densities="x1 x2" class="rounded-circle img-profile"
-                alt="Profile picture" fetchpriority="high" preload />
+            <NuxtLink to="/" class="profile-link rounded-circle" aria-label="Homepage">
+                <NuxtImg format="webp" src="/img/profile.png" width="44" height="44" densities="x1 x2" class="rounded-circle img-profile"
+                    alt="Profile picture" fetchpriority="high" preload />
+            </NuxtLink>
             <div class="hero-id">
                 <component :is="as" class="hero-name m-0">Andrea Salvalaggio</component>
                 <p class="hero-role m-0">
@@ -25,8 +27,8 @@
         <span v-if="dock" class="nav-cta-ring nav-cta-dock" inert>
             <span class="nav-cta-spin" aria-hidden="true" />
             <a :href="contactUrl" class="nav-cta">
-                <img src="/img/icons/mail.svg" width="18" height="18" class="nav-cta-icon" alt="" aria-hidden="true">
-                Email
+                <img src="/img/icons/mail.svg" width="20" height="20" class="nav-cta-icon" alt="" aria-hidden="true">
+                Email me
             </a>
         </span>
     </header>
@@ -43,6 +45,12 @@ const contactUrl = connections.find((connection) => connection.url.startsWith('m
 </script>
 
 <style scoped lang="scss">
+.profile-link {
+    display: block;
+    flex-shrink: 0;
+    line-height: 0;
+}
+
 .img-profile {
     flex-shrink: 0;
     width: 44px;
@@ -163,27 +171,52 @@ const contactUrl = connections.find((connection) => connection.url.startsWith('m
     display: none;
 
     @include down($bp-sm) {
+        --dock-bottom: calc(#{$spacer} + env(safe-area-inset-bottom));
+
         position: fixed;
-        bottom: calc(#{$spacer} + env(safe-area-inset-bottom));
-        left: 50%;
+        right: var(--gutter);
+        bottom: var(--dock-bottom);
+        left: var(--gutter);
         z-index: 10;
-        display: inline-flex;
-        opacity: 0;
+        display: flex;
         visibility: hidden;
-        translate: -50% 1rem;
-        box-shadow: 0 8px 28px rgba($blue, 0.35);
+        translate: 0 calc(100% + #{$spacer-8} + env(safe-area-inset-bottom));
         transition:
-            opacity 0.3s ease,
-            translate 0.4s cubic-bezier(0.25, 1, 0.5, 1),
-            visibility 0s linear 0.4s;
+            translate 0.45s cubic-bezier(0.32, 0, 0.67, 0),
+            visibility 0s linear 0.45s;
+
+        &::before {
+            content: "";
+            position: absolute;
+            right: calc(var(--gutter) * -1);
+            bottom: calc(var(--dock-bottom) * -1);
+            left: calc(var(--gutter) * -1);
+            z-index: -2;
+            height: calc(100% + var(--dock-bottom) + #{$spacer-5});
+            background: linear-gradient(to top, $black 45%, rgba($black, 0));
+            pointer-events: none;
+        }
 
         &.is-docked {
-            opacity: 1;
             visibility: visible;
-            translate: -50% 0;
-            transition:
-                opacity 0.3s ease,
-                translate 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            translate: 0 0;
+            transition: translate 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .nav-cta-spin {
+            box-shadow: 0 8px 28px rgba($blue, 0.35);
+        }
+
+        .nav-cta {
+            justify-content: center;
+            width: 100%;
+            height: 50px;
+            font-size: 16px;
+        }
+
+        .nav-cta-icon {
+            width: 20px;
+            height: 20px;
         }
     }
 }
@@ -218,7 +251,15 @@ const contactUrl = connections.find((connection) => connection.url.startsWith('m
     }
 
     .nav-cta-dock {
-        translate: -50% 0;
+        opacity: 0;
+        translate: 0 0;
+        transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+
+        &.is-docked {
+            opacity: 1;
+            translate: 0 0;
+            transition: opacity 0.2s ease;
+        }
     }
 
     .role-item {

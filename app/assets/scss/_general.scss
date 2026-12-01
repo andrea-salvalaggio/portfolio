@@ -95,7 +95,7 @@ h1 {
 
 #__nuxt:has(.nav-cta-dock) .site-footer {
     @include down($bp-sm) {
-        padding-bottom: calc(#{$spacer-8} + env(safe-area-inset-bottom));
+        padding-bottom: calc(#{$spacer-9} + #{$spacer-4} + env(safe-area-inset-bottom));
     }
 }
 

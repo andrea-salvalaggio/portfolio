@@ -7,8 +7,10 @@
                     <span class="visually-hidden">{{ PHRASES[1] }}</span>
                     <span v-for="(phrase, p) in phrases" :key="p" class="hero-phrase" :class="{ 'hero-phrase--draft': p === 0 }"
                         aria-hidden="true">
-                        <span v-for="(item, i) in phrase" :key="i" class="hero-char" :class="{ 'hero-char--em': item.em }"
-                            :style="item.style">{{ item.char }}</span>
+                        <template v-for="(item, i) in phrase" :key="i">
+                            <span class="hero-char" :class="{ 'hero-char--em': item.em }" :style="item.style">{{ item.char }}</span>
+                            <br v-if="item.br" class="hero-break">
+                        </template>
                     </span>
                 </p>
                 <p class="hero-description mb-4 enter" style="--i: 1">
@@ -59,6 +61,11 @@ const typeTimes = (text: string, from: number) => {
 const draft = Array.from(PHRASES[0]!)
 const headline = Array.from(PHRASES[1]!)
 
+// On phones both phrases wrap at the same point and take two lines, so the title never changes height while typing
+const lineBreak = (phrase: string, after: string) => phrase.indexOf(after) + after.length
+const draftBreak = lineBreak(PHRASES[0]!, 'Hi, ')
+const headlineBreak = lineBreak(PHRASES[1]!, 'it. ')
+
 const draftIn = typeTimes(PHRASES[0]!, START)
 const lastDraftIn = draftIn[draftIn.length - 1]!
 const deleteFrom = lastDraftIn + TYPE + HOLD
@@ -75,6 +82,8 @@ const draftChars = draft.map((char, i) => {
 
     return {
         char,
+        em: false,
+        br: i === draftBreak - 1,
         style: {
             '--char-anim': toggles([draftIn[i]!, draftOut[i]!]),
             '--caret-anim': toggles(caret),
@@ -93,6 +102,7 @@ const headlineChars = headline.map((char, i) => {
     return {
         char,
         em: emphasis.has(i),
+        br: i === headlineBreak - 1,
         style: {
             '--char-anim': at('hero-show', headlineIn[i]!),
             '--caret-anim': last
@@ -161,6 +171,12 @@ const phrases = [draftChars, headlineChars]
     }
 }
 
+.hero-break {
+    @include up($bp-sm) {
+        display: none;
+    }
+}
+
 .hero-description {
     font-size: 16px;
     line-height: 24px;
@@ -177,7 +193,13 @@ const phrases = [draftChars, headlineChars]
 
         :deep(.btn-link) {
             justify-content: space-between;
-            height: 46px;
+            height: 52px;
+            padding-inline: $spacer;
+            font-size: 16px;
+        }
+
+        :deep(.btn-icon) {
+            transform: scale(1.6);
         }
     }
 }
