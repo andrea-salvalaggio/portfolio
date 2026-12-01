@@ -28,7 +28,7 @@
             <span class="nav-cta-spin" aria-hidden="true" />
             <a :href="contactUrl" class="nav-cta">
                 <img src="/img/icons/mail.svg" width="20" height="20" class="nav-cta-icon" alt="" aria-hidden="true">
-                Email me
+                Let’s work together
             </a>
         </span>
     </header>
