@@ -15,27 +15,45 @@ import experiences from '~/data/experiences.json'
 </script>
 
 <style scoped lang="scss">
-@property --border-angle {
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: false;
-}
-
 .surface-card.experience-card--current {
-    border-color: transparent;
-    background:
-        linear-gradient($surface, $surface) padding-box,
-        conic-gradient(from var(--border-angle), $gray-800 0deg, $gray-800 250deg, $gray-400 300deg, $blue 330deg, $gray-800 360deg) border-box;
-    animation: experience-border 5s linear infinite;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 1px;
+    border: 0;
 
-    @media (prefers-reduced-motion: reduce) {
-        animation: none;
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+    }
+
+    &::before {
+        top: 50%;
+        left: 50%;
+        z-index: -2;
+        width: 150%;
+        aspect-ratio: 1;
+        translate: -50% -50%;
+        background: conic-gradient($gray-800 0deg, $gray-800 250deg, $gray-400 300deg, $blue 330deg, $gray-800 360deg);
+        animation: experience-border 5s linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
+    &::after {
+        inset: 1px;
+        z-index: -1;
+        border-radius: calc(#{$radius-3} - 1px);
+        background-color: $surface;
     }
 }
 
 @keyframes experience-border {
     to {
-        --border-angle: 360deg;
+        rotate: 1turn;
     }
 }
 </style>

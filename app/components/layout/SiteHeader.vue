@@ -14,6 +14,8 @@
                 </p>
             </div>
             <span class="nav-cta-ring ms-auto">
+                <span class="nav-cta-spin nav-cta-spin--glow" aria-hidden="true" />
+                <span class="nav-cta-spin" aria-hidden="true" />
                 <a :href="contactUrl" class="nav-cta">
                     <img src="/img/icons/mail.svg" width="18" height="18" class="nav-cta-icon" alt="" aria-hidden="true">
                     Email
@@ -94,54 +96,76 @@ const contactUrl = connections.find((connection) => connection.url.startsWith('m
     }
 }
 
-@property --cta-angle {
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: true;
-}
-
 .nav-cta-ring {
+    --cta-fill: #{$gray-100};
+
     position: relative;
     isolation: isolate;
     display: inline-flex;
     flex-shrink: 0;
     border-radius: $radius-2;
-    animation: cta-ring 5.5s linear infinite;
     transition: translate 500ms cubic-bezier(0.25, 1, 0.5, 1);
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            --cta-fill: #{$white};
+        }
+    }
+}
+
+.nav-cta-spin {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: inherit;
+    transition: scale 160ms cubic-bezier(0.25, 1, 0.5, 1);
 
     &::before {
         content: "";
         position: absolute;
-        inset: 0;
-        z-index: -1;
-        border-radius: inherit;
-        background: conic-gradient(from var(--cta-angle), transparent 0deg, transparent 180deg, $blue 280deg, $white 335deg, transparent 360deg);
-        filter: blur(12px);
-        opacity: 0.95;
+        top: 50%;
+        left: 50%;
+        width: 150%;
+        aspect-ratio: 1;
+        translate: -50% -50%;
+        background: conic-gradient(var(--cta-fill) 0deg, var(--cta-fill) 180deg, $blue 280deg, $white 335deg, var(--cta-fill) 360deg);
+        animation: cta-spin 5.5s linear infinite;
+    }
+
+    .nav-cta-ring:active & {
+        scale: 0.97;
     }
 }
 
-@keyframes cta-ring {
+.nav-cta-spin--glow {
+    filter: blur(12px);
+    opacity: 0.95;
+
+    &::before {
+        background: conic-gradient(transparent 0deg, transparent 180deg, $blue 280deg, $white 335deg, transparent 360deg);
+    }
+
+    @include down($bp-sm) {
+        display: none;
+    }
+}
+
+@keyframes cta-spin {
     to {
-        --cta-angle: 360deg;
+        rotate: 1turn;
     }
 }
 
 .nav-cta {
-    --cta-fill: #{$gray-100};
-
     color: $dark;
     border: 1.5px solid transparent;
-    background:
-        linear-gradient(var(--cta-fill), var(--cta-fill)) padding-box,
-        conic-gradient(from var(--cta-angle), var(--cta-fill) 0deg, var(--cta-fill) 180deg, $blue 280deg, $white 335deg, var(--cta-fill) 360deg) border-box;
+    background: linear-gradient(var(--cta-fill), var(--cta-fill)) padding-box;
     transition: transform 160ms cubic-bezier(0.25, 1, 0.5, 1);
     -webkit-tap-highlight-color: transparent;
 
     @media (hover: hover) and (pointer: fine) {
         &:hover {
-            --cta-fill: #{$white};
-
             color: $dark;
         }
     }
@@ -152,7 +176,7 @@ const contactUrl = connections.find((connection) => connection.url.startsWith('m
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .nav-cta-ring {
+    .nav-cta-spin::before {
         animation: none;
     }
 
