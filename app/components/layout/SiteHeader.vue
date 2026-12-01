@@ -22,6 +22,13 @@
                 </a>
             </span>
         </div>
+        <span v-if="dock" class="nav-cta-ring nav-cta-dock" inert>
+            <span class="nav-cta-spin" aria-hidden="true" />
+            <a :href="contactUrl" class="nav-cta">
+                <img src="/img/icons/mail.svg" width="18" height="18" class="nav-cta-icon" alt="" aria-hidden="true">
+                Email
+            </a>
+        </span>
     </header>
 </template>
 
@@ -29,7 +36,8 @@
 import connections from '~/data/connections.json'
 
 // "as" lets a page that owns the h1 (the 404) render the name as a paragraph
-withDefaults(defineProps<{ as?: string }>(), { as: 'h1' })
+// "dock" adds the floating Email button for phones (the home only)
+withDefaults(defineProps<{ as?: string, dock?: boolean }>(), { as: 'h1', dock: false })
 
 const contactUrl = connections.find((connection) => connection.url.startsWith('mailto:'))?.url
 </script>
@@ -151,6 +159,35 @@ const contactUrl = connections.find((connection) => connection.url.startsWith('m
     }
 }
 
+.nav-cta-dock {
+    display: none;
+
+    @include down($bp-sm) {
+        position: fixed;
+        bottom: calc(#{$spacer} + env(safe-area-inset-bottom));
+        left: 50%;
+        z-index: 10;
+        display: inline-flex;
+        opacity: 0;
+        visibility: hidden;
+        translate: -50% 1rem;
+        box-shadow: 0 8px 28px rgba($blue, 0.35);
+        transition:
+            opacity 0.3s ease,
+            translate 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+            visibility 0s linear 0.4s;
+
+        &.is-docked {
+            opacity: 1;
+            visibility: visible;
+            translate: -50% 0;
+            transition:
+                opacity 0.3s ease,
+                translate 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+    }
+}
+
 @keyframes cta-spin {
     to {
         rotate: 1turn;
@@ -178,6 +215,10 @@ const contactUrl = connections.find((connection) => connection.url.startsWith('m
 @media (prefers-reduced-motion: reduce) {
     .nav-cta-spin::before {
         animation: none;
+    }
+
+    .nav-cta-dock {
+        translate: -50% 0;
     }
 
     .role-item {

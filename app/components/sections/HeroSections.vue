@@ -1,7 +1,7 @@
 <template>
     <section class="hero-section">
         <div class="container p-0">
-            <LayoutSiteHeader />
+            <LayoutSiteHeader dock />
             <div>
                 <p class="hero-title mb-3">
                     <span class="visually-hidden">{{ PHRASES[1] }}</span>
@@ -173,7 +173,7 @@ const phrases = [draftChars, headlineChars]
 
     @include down($bp-sm) {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
 
         :deep(.btn-link) {
             justify-content: space-between;

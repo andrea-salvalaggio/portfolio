@@ -1,5 +1,5 @@
 <template>
-    <ul class="card-grid">
+    <ul class="card-grid" data-carousel>
         <li v-for="project in projects" :key="project.id">
             <a :href="project.url" :target="project.target" rel="noopener noreferrer"
                 class="project-card surface-card d-flex flex-column text-decoration-none" :style="{ '--accent': project.accent }">
@@ -17,6 +17,9 @@
             </a>
         </li>
     </ul>
+    <div class="carousel-dots" aria-hidden="true">
+        <span v-for="(project, i) in projects" :key="project.id" :class="{ 'is-active': i === 0 }" />
+    </div>
 </template>
 
 <script setup lang="ts">
@@ -81,6 +84,54 @@ defineProps<{ projects: Project[] }>()
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     line-clamp: 3;
+}
+
+.carousel-dots {
+    display: none;
+}
+
+@include down($bp-sm) {
+    .card-grid {
+        display: flex;
+        gap: $spacer-2;
+        margin-inline: calc(var(--gutter) * -1);
+        padding-inline: var(--gutter);
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--gutter);
+        scrollbar-width: none;
+        mask-image: linear-gradient(to right, transparent, $black var(--gutter), $black calc(100% - var(--gutter)), transparent);
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        > li {
+            flex: 0 0 85%;
+            scroll-snap-align: start;
+        }
+    }
+
+    .carousel-dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: $spacer;
+
+        span {
+            width: 6px;
+            height: 6px;
+            border-radius: $radius-pill;
+            background-color: $gray-700;
+            transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease;
+        }
+
+        .is-active {
+            width: 18px;
+            background-color: $light;
+        }
+    }
 }
 
 @media (hover: hover) and (pointer: fine) {
