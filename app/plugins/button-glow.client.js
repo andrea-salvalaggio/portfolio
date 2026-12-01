@@ -14,7 +14,7 @@ export default defineNuxtPlugin(() => {
         button.style.setProperty('--mx', `${event.clientX - rect.left}px`)
         button.style.setProperty('--my', `${event.clientY - rect.top}px`)
 
-        const magnet = button.closest('.nav-cta-ring')
+        const magnet = button.closest('.nav-cta-ring:not(.nav-cta-dock)')
         if (!magnet || still.matches || !mouse.matches) return
 
         const box = magnet.getBoundingClientRect()
@@ -22,7 +22,7 @@ export default defineNuxtPlugin(() => {
     }, { passive: true })
 
     document.addEventListener('pointerout', (event) => {
-        const magnet = event.target.closest?.('.nav-cta-ring')
+        const magnet = event.target.closest?.('.nav-cta-ring:not(.nav-cta-dock)')
         if (magnet && !magnet.contains(event.relatedTarget)) magnet.style.translate = ''
     }, { passive: true })
 })

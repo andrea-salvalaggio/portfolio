@@ -84,10 +84,18 @@ h1 {
 }
 
 .page-shell {
-    padding: $spacer-6 $spacer-4;
+    --gutter: #{$spacer-4};
+
+    padding: $spacer-6 var(--gutter);
 
     @include down($bp-compact) {
-        padding-inline: $spacer;
+        --gutter: #{$spacer};
+    }
+}
+
+#__nuxt:has(.nav-cta-dock) .site-footer {
+    @include down($bp-sm) {
+        padding-bottom: calc(#{$spacer-9} + #{$spacer-4} + env(safe-area-inset-bottom));
     }
 }
 
