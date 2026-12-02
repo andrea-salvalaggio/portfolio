@@ -33,7 +33,7 @@ defineProps({
     align-items: center;
     gap: $spacer-3;
     padding: $spacer-3 $spacer-0;
-    border-bottom: 1px solid $gray-800;
+    border-bottom: 1px solid $gray-900;
 }
 
 .experience-version {
@@ -45,7 +45,7 @@ defineProps({
     font-size: 11px;
     font-weight: $font-weight-medium;
     color: $gray-300;
-    border: 1px solid $gray-750;
+    border: 1px solid $gray-900;
     border-radius: $radius-2;
 }
 

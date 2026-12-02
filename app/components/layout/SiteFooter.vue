@@ -44,7 +44,7 @@ const year = new Date().getFullYear()
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: $spacer-4;
     padding-block: $spacer-5;
-    border-top: 1px solid $gray-800;
+    border-top: 1px solid $gray-900;
 
     @include down($bp-md) {
         display: none;
@@ -86,7 +86,7 @@ const year = new Date().getFullYear()
     font-size: $font-size-tinyer;
     line-height: $line-height-base;
     color: $gray-500;
-    border-top: 1px solid $gray-800;
+    border-top: 1px solid $gray-900;
 
     @include up($bp-md) {
         border-top: 0;

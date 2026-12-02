@@ -22,7 +22,7 @@ html {
 
     @include up($bp-md) {
         border-inline: 1px solid;
-        border-image: linear-gradient($gray-800 30%, transparent) 1;
+        border-image: linear-gradient($gray-900 30%, transparent) 1;
     }
 
     > main {
@@ -235,7 +235,7 @@ h1 {
 }
 
 .surface-card {
-    border: 1px solid $gray-750;
+    border: 1px solid $gray-900;
     border-radius: $radius-3;
     background-color: $surface;
 }
@@ -264,7 +264,7 @@ h1 {
 
 .btn-link {
     color: $light;
-    border: 1px solid $gray-750;
+    border: 1px solid $gray-900;
     background-color: $gray-900;
 }
 

@@ -57,7 +57,7 @@ const eras = [
 .about-era {
     margin: $spacer-6 calc(var(--gutter) * -1) $spacer-0;
     padding: $spacer-6 var(--gutter) $spacer-0;
-    border-top: 1px solid $gray-800;
+    border-top: 1px solid $gray-900;
 
     li:last-child :deep(.experience-row) {
         border-bottom: 0;

@@ -57,7 +57,7 @@ defineProps<{ projects: Project[] }>()
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border: 1px solid $gray-800;
+    border: 1px solid $gray-900;
     border-radius: $radius-3;
     background-color: $gray-950;
     transition: border-color 0.3s ease, box-shadow 0.4s ease;
