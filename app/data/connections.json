@@ -1,14 +1,15 @@
 [
     {
         "id": "1",
-        "label": "Email",
-        "url": "mailto:andrea.salvalaggio95@gmail.com"
-    },
-    {
-        "id": "2",
         "label": "Download CV",
         "url": "https://drive.google.com/file/d/1biO80QVibGtadjXwhWGQF7Z_Z8Qj4uLy/view?usp=sharing",
         "text": "CV"
+    },
+    {
+        "id": "2",
+        "label": "Email",
+        "url": "mailto:andrea.salvalaggio95@gmail.com",
+        "icon": ["fas", "envelope"]
     },
     {
         "id": "3",

@@ -27,7 +27,7 @@ const roles = (...ids) => experiences.filter((experience) => ids.includes(experi
 // Newest first, like the Work list: the path is read from today back to where it started
 const eras = [
     {
-        years: '2026 - Present',
+        years: '2026 - Now',
         title: 'Frontend',
         text: 'I work in a software house focused on digital printing, where I combine visual attention and functionality in web projects.',
         roles: roles(1)

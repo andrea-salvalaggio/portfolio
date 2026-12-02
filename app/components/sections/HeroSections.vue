@@ -1,7 +1,7 @@
 <template>
     <section class="hero-section">
         <div class="container p-0">
-            <LayoutSiteHeader dock />
+            <LayoutSiteHeader />
             <div>
                 <p class="hero-title mb-3">
                     <span class="visually-hidden">{{ PHRASES[1] }}</span>
@@ -18,7 +18,8 @@
                     responsive interfaces, combining aesthetics with clean and maintainable code.
                 </p>
                 <div class="hero-links enter" style="--i: 2">
-                    <UiLinkButton v-for="link in links" :key="link.id" :href="link.url" :label="link.label" :icon="link.icon" :text="link.text" />
+                    <UiLinkButton v-for="link in connections" :key="link.id" :href="link.url" :label="link.label" :icon="link.icon" :text="link.text"
+                        :class="{ 'd-lg-none': link.url.startsWith('mailto:') }" />
                 </div>
             </div>
         </div>
@@ -28,7 +29,7 @@
 <script setup lang="ts">
 import connections from '~/data/connections.json'
 
-const links = connections.filter((connection) => !connection.url.startsWith('mailto:'))
+// Email sits in this row below lg, where the header Email button is hidden
 
 // A draft is typed, held and deleted, then the headline is typed
 const PHRASES = ['Hi, I’m Andrea!', 'I design it. Then I build it.']

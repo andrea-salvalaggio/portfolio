@@ -9,7 +9,6 @@
 <script setup>
 useReveal()
 useCarouselDots()
-useEmailDock()
 
 usePageSeo({
     title: 'Andrea Salvalaggio | Web & Frontend Developer',

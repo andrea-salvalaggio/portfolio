@@ -4,4 +4,5 @@
         <NuxtPage />
     </main>
     <LayoutSiteFooter />
+    <LayoutTabBar />
 </template>

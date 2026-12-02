@@ -5,8 +5,14 @@
 }
 
 html {
+    --glow-size: 30% 33%;
+
     font-size: 17px;
-    background: radial-gradient(56rem 32rem at 50% 0%, rgba($blue, 0.32) 0%, rgba($blue, 0) 70%) no-repeat, $black;
+    background: radial-gradient(var(--glow-size) at 50% 0%, rgba($blue, 0.18), rgba($blue, 0)) 50% 0 / 100% 100vh no-repeat, $background;
+
+    @include down($bp-md) {
+        --glow-size: 60% 36%;
+    }
 }
 
 :focus-visible {
@@ -69,8 +75,10 @@ body {
         text-decoration: none;
         transition: color 0.2s ease-in-out;
 
-        &:hover {
-            color: $white;
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                color: $white;
+            }
         }
     }
 
@@ -92,47 +100,9 @@ h1 {
     }
 }
 
-#__nuxt:has(.nav-cta-dock) .site-footer {
-    @include down($bp-sm) {
-        padding-bottom: calc(#{$spacer-9} + #{$spacer-4} + env(safe-area-inset-bottom));
-    }
-}
-
 ::selection {
     color: $white;
     background-color: rgba($blue, 0.45);
-}
-
-.live-dot {
-    position: relative;
-    flex-shrink: 0;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: $blue;
-
-    &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        background-color: inherit;
-        animation: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        &::after {
-            animation: none;
-        }
-    }
-}
-
-@keyframes live-ping {
-    75%,
-    100% {
-        opacity: 0;
-        transform: scale(2.6);
-    }
 }
 
 .img-profile {

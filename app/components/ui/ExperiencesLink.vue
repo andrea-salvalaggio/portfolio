@@ -6,8 +6,7 @@
             <p class="experience-company m-0">{{ experience.company }}</p>
         </div>
         <span class="experience-period" :class="{ 'experience-period--current': experience.current }">
-            <span v-if="experience.current" class="live-dot" aria-hidden="true" />
-            {{ experience.period }}<template v-if="experience.current"> Present</template>
+            {{ experience.period }}<template v-if="experience.current"> Now</template>
         </span>
     </div>
 </template>

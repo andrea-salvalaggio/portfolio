@@ -9,7 +9,7 @@
                 <div>
                     <p class="footer-title">Connect</p>
                     <a v-for="link in connections" :key="link.id" :href="link.url" class="footer-link link-underline"
-                        v-bind="link.icon ? { target: '_blank', rel: 'noopener noreferrer' } : {}">{{ link.label }}</a>
+                        v-bind="link.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {}">{{ link.label }}</a>
                 </div>
             </div>
             <p class="footer-copy m-0">© {{ year }} Andrea Salvalaggio</p>
@@ -37,6 +37,10 @@ const year = new Date().getFullYear()
     @include down($bp-compact) {
         padding-inline: $spacer;
     }
+
+    @include down($bp-lg) {
+        padding-bottom: calc(#{$spacer-9} + #{$spacer-6} + env(safe-area-inset-bottom));
+    }
 }
 
 .footer-nav {
@@ -45,10 +49,6 @@ const year = new Date().getFullYear()
     gap: $spacer-4;
     padding-block: $spacer-5;
     border-top: 1px solid $gray-900;
-
-    @include down($bp-md) {
-        display: none;
-    }
 
     > * {
         display: flex;
@@ -86,10 +86,5 @@ const year = new Date().getFullYear()
     font-size: $font-size-tinyer;
     line-height: $line-height-base;
     color: $gray-500;
-    border-top: 1px solid $gray-900;
-
-    @include up($bp-md) {
-        border-top: 0;
-    }
 }
 </style>

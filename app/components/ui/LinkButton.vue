@@ -1,22 +1,22 @@
 <template>
-    <a :href="href" class="btn-link btn-round" :class="{ 'btn-round--text': text }" target="_blank" rel="noopener noreferrer" :title="label">
-        <template v-if="text">
-            <span aria-hidden="true">{{ text }}</span>
-            <img src="/img/icons/arrow-top-right.svg" width="8" height="8" class="btn-round-arrow" alt="" aria-hidden="true">
-        </template>
+    <a :href="href" class="btn-link btn-round" :class="{ 'btn-round--text': text }" v-bind="external ? { target: '_blank', rel: 'noopener noreferrer' } : {}" :title="label">
+        <span v-if="text" aria-hidden="true">{{ text }}</span>
         <font-awesome-icon v-else :icon="icon" aria-hidden="true" />
-        <span class="visually-hidden">{{ label }} (opens in a new tab)</span>
+        <span class="visually-hidden">{{ label }}<template v-if="external"> (opens in a new tab)</template></span>
     </a>
 </template>
 
 <script setup lang="ts">
-// "text" turns the round icon into a labelled pill with the arrow, for links whose icon alone is ambiguous
-defineProps<{
+// "text" puts a short label in the circle, for links without a recognisable icon
+const props = defineProps<{
     href: string
     label: string
     icon?: string[]
     text?: string
 }>()
+
+// mailto opens the mail app, not a new tab
+const external = !props.href.startsWith('mailto:')
 </script>
 
 <style scoped lang="scss">
@@ -32,21 +32,7 @@ defineProps<{
 }
 
 .btn-round--text {
-    width: auto;
-    padding-inline: $spacer + $spacer-1 $spacer;
     font-size: 14px;
     font-weight: $font-weight-medium;
-    border-radius: $radius-pill;
-}
-
-.btn-round-arrow {
-    transform: scale(1.35);
-    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-
-    @media (hover: hover) and (pointer: fine) {
-        .btn-round--text:hover & {
-            transform: scale(1.35) rotate(45deg);
-        }
-    }
 }
 </style>

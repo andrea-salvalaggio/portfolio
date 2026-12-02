@@ -1,6 +1,6 @@
 import { library, config } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faFaceFrown } from '@fortawesome/free-solid-svg-icons'
+import { faEnvelope, faFaceFrown } from '@fortawesome/free-solid-svg-icons'
 import {
   faFigma,
   faGitAlt,
@@ -47,7 +47,7 @@ const faClaude = {
 config.autoAddCss = false
 
 library.add(
-  faFaceFrown,
+  faEnvelope, faFaceFrown,
   faFigma, faGitAlt, faGithub, faJs, faLaravel, faLinkedinIn, faPhp, faSass, faVuejs,
   faNuxt, faVscode, faVercel, faNotion, faClaude
 )
