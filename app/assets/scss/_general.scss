@@ -6,7 +6,12 @@
 
 html {
     font-size: 17px;
-    background-color: $black;
+    background: radial-gradient(56rem 32rem at 50% 0%, rgba($blue, 0.2) 0%, rgba($blue, 0) 70%) no-repeat, $black;
+}
+
+:focus-visible {
+    outline: 2px solid $blue;
+    outline-offset: 2px;
 }
 
 // Every page is at least one viewport tall: <main> grows and keeps the footer at the bottom
@@ -24,11 +29,11 @@ body {
     margin: $spacer-0;
     overflow-x: clip;
     font-family: $font-sans;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: $font-weight-light;
-    line-height: 1.75rem;
+    line-height: 26px;
     color: $light;
-    background-color: $black;
+    background-color: transparent;
 
     h1,
     h2,
@@ -141,20 +146,17 @@ h1 {
 }
 
 .section-label {
-    @include serif-wide;
-
-    font-family: $font-serif;
-    font-size: 28px;
-    font-weight: $font-weight-regular;
-    line-height: 32px;
-    letter-spacing: -0.01em;
-    color: $primary;
+    font-family: $font-sans;
+    font-size: 14px;
+    font-weight: $font-weight-medium;
+    line-height: 20px;
+    color: $gray-500;
 }
 
 .page-section {
     margin-top: $spacer-7;
-    font-size: $font-size-base;
-    line-height: $line-height-base;
+    font-size: 16px;
+    line-height: 26px;
 
     .section-label {
         margin-bottom: $spacer;

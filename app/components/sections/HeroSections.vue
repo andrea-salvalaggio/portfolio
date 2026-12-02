@@ -179,7 +179,7 @@ const phrases = [draftChars, headlineChars]
 
 .hero-description {
     font-size: 16px;
-    line-height: 24px;
+    line-height: 26px;
 }
 
 .hero-links {
