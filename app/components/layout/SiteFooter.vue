@@ -43,7 +43,7 @@ const year = new Date().getFullYear()
     }
 
     @include down($bp-lg) {
-        padding-bottom: calc(#{$spacer-9} + #{$spacer-6} + env(safe-area-inset-bottom));
+        padding-bottom: calc(#{$spacer-7} + #{$spacer-6} + env(safe-area-inset-bottom));
     }
 }
 
