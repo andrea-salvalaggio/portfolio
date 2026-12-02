@@ -95,6 +95,10 @@ h1 {
 
     padding: $spacer-6 var(--gutter);
 
+    @include down($bp-sm) {
+        --gutter: #{$spacer + $spacer-1};
+    }
+
     @include down($bp-compact) {
         --gutter: #{$spacer};
     }

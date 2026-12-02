@@ -34,6 +34,10 @@ const year = new Date().getFullYear()
     margin-top: $spacer-6;
     padding: $spacer-0 $spacer-4 $spacer-6;
 
+    @include down($bp-sm) {
+        padding-inline: $spacer + $spacer-1;
+    }
+
     @include down($bp-compact) {
         padding-inline: $spacer;
     }

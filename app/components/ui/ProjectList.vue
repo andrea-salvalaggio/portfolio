@@ -93,8 +93,8 @@ defineProps<{ projects: Project[] }>()
 }
 
 .project-subtitle {
-    font-size: 13px;
-    line-height: 18px;
+    font-size: 14px;
+    line-height: 20px;
     color: $gray-500;
 }
 
@@ -120,7 +120,7 @@ defineProps<{ projects: Project[] }>()
         }
 
         > li {
-            flex: 0 0 85%;
+            flex: 0 0 92%;
             scroll-snap-align: start;
         }
     }
@@ -129,7 +129,7 @@ defineProps<{ projects: Project[] }>()
         display: flex;
         justify-content: center;
         gap: 6px;
-        margin-top: $spacer;
+        margin-top: $spacer-4;
 
         span {
             width: 6px;
