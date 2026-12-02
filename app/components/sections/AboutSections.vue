@@ -1,6 +1,6 @@
 <template>
-    <section id="about" class="about-sections page-section enter" style="--i: 3">
-        <h2 class="section-label">About</h2>
+    <section id="about" class="about-sections enter" style="--i: 1">
+        <h1 class="page-title">About</h1>
         <p class="reveal reveal--item">
             I’m a Web & Frontend Developer with a solid background in graphic design and a strong interest in development. I currently work in a software house focused on digital printing, where I combine visual attention and functionality in web projects.
         </p>

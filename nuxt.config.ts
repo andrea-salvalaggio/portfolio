@@ -21,10 +21,7 @@ export default defineNuxtConfig({
     routeRules: {
         // The old project URLs now point to the repository
         '/deliveboo': { redirect: { to: 'https://github.com/andrea-salvalaggio/laravel-deliveboo', statusCode: 301 } },
-        '/projects/deliveboo': { redirect: { to: 'https://github.com/andrea-salvalaggio/laravel-deliveboo', statusCode: 301 } },
-        // The site is a single page now: old pages land on their section
-        '/about': { redirect: { to: '/#about', statusCode: 301 } },
-        '/stack': { redirect: { to: '/#stack', statusCode: 301 } }
+        '/projects/deliveboo': { redirect: { to: 'https://github.com/andrea-salvalaggio/laravel-deliveboo', statusCode: 301 } }
     },
     devtools: { enabled: true },
     build: {

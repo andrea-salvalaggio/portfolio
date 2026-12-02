@@ -1,6 +1,7 @@
 <template>
-    <section id="stack" class="stacks-section page-section">
-        <h2 class="section-label reveal reveal--item">Stack</h2>
+    <section id="stack" class="stacks-section enter" style="--i: 1">
+        <h1 class="page-title">Stack</h1>
+        <p class="page-intro">The tools I use every day to design and build.</p>
         <ul class="card-grid">
             <li v-for="stack in stacks" :key="stack.id" class="stack-item d-flex align-items-center reveal reveal--item">
                 <span class="stack-icon d-flex align-items-center justify-content-center" :style="{ '--tag-color': stack.color }">

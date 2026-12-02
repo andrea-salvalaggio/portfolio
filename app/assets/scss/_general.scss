@@ -141,6 +141,30 @@ h1 {
     color: $gray-500;
 }
 
+.page-title {
+    @include serif-wide;
+
+    margin-bottom: $spacer;
+    font-family: $font-serif;
+    font-size: 40px;
+    font-weight: $font-weight-regular;
+    line-height: 44px;
+    letter-spacing: -0.01em;
+    color: $light;
+}
+
+.page-intro {
+    margin-bottom: $spacer-5;
+}
+
+.section-more {
+    display: inline-block;
+    margin-top: $spacer;
+    font-size: 14px;
+    font-weight: $font-weight-medium;
+    color: $light;
+}
+
 .page-section {
     margin-top: $spacer-7;
     font-size: 16px;
