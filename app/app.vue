@@ -1,4 +1,5 @@
 <template>
+    <LayoutSidebarNav />
     <main>
         <NuxtPage />
     </main>

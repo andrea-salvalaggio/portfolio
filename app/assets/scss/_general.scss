@@ -6,7 +6,7 @@
 
 html {
     font-size: 17px;
-    background: radial-gradient(56rem 32rem at 50% 0%, rgba($blue, 0.2) 0%, rgba($blue, 0) 70%) no-repeat, $black;
+    background: radial-gradient(56rem 32rem at 50% 0%, rgba($blue, 0.32) 0%, rgba($blue, 0) 70%) no-repeat, $black;
 }
 
 :focus-visible {
@@ -20,6 +20,11 @@ html {
     flex-direction: column;
     min-height: 100dvh;
 
+    @include up($bp-md) {
+        border-inline: 1px solid;
+        border-image: linear-gradient($gray-800 30%, transparent) 1;
+    }
+
     > main {
         flex: 1;
     }
@@ -32,6 +37,7 @@ body {
     font-size: 16px;
     font-weight: $font-weight-light;
     line-height: 26px;
+    letter-spacing: 0.3px;
     color: $light;
     background-color: transparent;
 
@@ -158,11 +164,42 @@ h1 {
 }
 
 .section-more {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: $spacer-2;
     margin-top: $spacer;
     font-size: 14px;
     font-weight: $font-weight-medium;
     color: $light;
+}
+
+.link-underline {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 85% / 0 1px;
+    transition:
+        color 0.2s ease-in-out,
+        background-size 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover,
+        a:hover > & {
+            background-size: 100% 1px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.section-more-icon {
+    transform: scale(1.35);
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+    @media (hover: hover) and (pointer: fine) {
+        .section-more:hover & {
+            transform: scale(1.35) rotate(45deg);
+        }
+    }
 }
 
 .page-section {
@@ -198,7 +235,7 @@ h1 {
 }
 
 .surface-card {
-    border: 1px solid $gray-800;
+    border: 1px solid $gray-750;
     border-radius: $radius-3;
     background-color: $surface;
 }
@@ -227,8 +264,8 @@ h1 {
 
 .btn-link {
     color: $light;
-    border: 1px solid $gray-800;
-    background-color: $surface;
+    border: 1px solid $gray-750;
+    background-color: $gray-900;
 }
 
 .btn-link,

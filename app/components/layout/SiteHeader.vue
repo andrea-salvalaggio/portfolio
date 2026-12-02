@@ -2,7 +2,7 @@
     <header>
         <div class="mb-5 d-flex align-items-center enter" style="--i: 0">
             <NuxtLink to="/" class="profile-link rounded-circle" aria-label="Homepage">
-                <NuxtImg format="webp" src="/img/profile.png" width="44" height="44" densities="x1 x2" class="rounded-circle img-profile"
+                <NuxtImg format="webp" src="/img/profile.png" width="48" height="48" densities="x1 x2" quality="90" class="rounded-circle img-profile"
                     alt="Profile picture" fetchpriority="high" preload />
             </NuxtLink>
             <div class="hero-id">
@@ -53,9 +53,9 @@ const contactUrl = connections.find((connection) => connection.url.startsWith('m
 
 .img-profile {
     flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    border: 1px solid $gray-800;
+    width: 48px;
+    height: 48px;
+    border: 1px solid $gray-750;
 }
 
 .hero-id {

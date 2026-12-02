@@ -1,80 +1,95 @@
 <template>
     <footer class="site-footer">
         <div class="container p-0">
-            <div class="footer-row">
-                <p class="m-0">© {{ year }} Andrea Salvalaggio</p>
-                <p class="footer-clock m-0" :class="{ 'is-ready': time }">
-                    <span class="live-dot footer-dot" aria-hidden="true" />
-                    <span>Padua, IT</span>
-                    <span class="footer-sep" aria-hidden="true" />
-                    <time>{{ time || '00:00' }}</time>
-                </p>
+            <div class="footer-nav">
+                <nav aria-label="Footer">
+                    <p class="footer-title">Navigate</p>
+                    <NuxtLink v-for="page in pages" :key="page.to" :to="page.to" class="footer-link link-underline">{{ page.label }}</NuxtLink>
+                </nav>
+                <div>
+                    <p class="footer-title">Connect</p>
+                    <a v-for="link in connections" :key="link.id" :href="link.url" class="footer-link link-underline"
+                        v-bind="link.icon ? { target: '_blank', rel: 'noopener noreferrer' } : {}">{{ link.label }}</a>
+                </div>
             </div>
+            <p class="footer-copy m-0">© {{ year }} Andrea Salvalaggio</p>
         </div>
     </footer>
 </template>
 
 <script setup>
+import connections from '~/data/connections.json'
+
+const pages = [
+    { to: '/', label: 'Home' },
+    { to: '/about', label: 'About' },
+    { to: '/stack', label: 'Stack' }
+]
+
 const year = new Date().getFullYear()
-
-// Padua time, whatever the visitor's zone. Client only: a prerendered time would be stale, so it fades in once known
-const formatter = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' })
-const time = ref('')
-let timer
-
-onMounted(() => {
-    const tick = () => { time.value = formatter.format(new Date()) }
-
-    tick()
-    timer = setInterval(tick, 10000)
-})
-
-onBeforeUnmount(() => clearInterval(timer))
 </script>
 
 <style scoped lang="scss">
 .site-footer {
     margin-top: $spacer-6;
-    padding: $spacer-0 $spacer-4 $spacer-4;
+    padding: $spacer-0 $spacer-4 $spacer-6;
 
     @include down($bp-compact) {
         padding-inline: $spacer;
     }
 }
 
-.footer-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: $spacer-2 $spacer;
-    padding-top: $spacer-3;
-    font-size: $font-size-tinyer;
+.footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $spacer-4;
+    padding-block: $spacer-5;
     border-top: 1px solid $gray-800;
-}
 
-.footer-clock {
-    display: inline-flex;
-    align-items: center;
-    gap: $spacer-2;
-    font-family: $font-mono;
-    font-variant-numeric: tabular-nums;
-    opacity: 0;
-    transition: opacity 0.4s ease;
+    @include down($bp-md) {
+        display: none;
+    }
 
-    &.is-ready {
-        opacity: 1;
+    > * {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: $spacer-2;
     }
 }
 
-.footer-dot {
-    width: 6px;
-    height: 6px;
+.footer-title {
+    margin-bottom: $spacer-1;
+    font-size: $font-size-tiny;
+    font-weight: $font-weight-medium;
+    line-height: $line-height-medium;
+    color: $gray-500;
 }
 
-.footer-sep {
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background-color: currentColor;
+.footer-link {
+    font-size: $font-size-tiny;
+    font-weight: $font-weight-regular;
+    line-height: $line-height-medium;
+    color: $gray-300;
+    background-position-y: 100%;
+    transition:
+        color 0.2s ease,
+        background-size 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: color 0.2s ease;
+    }
+}
+
+.footer-copy {
+    padding-top: $spacer-3;
+    font-size: $font-size-tinyer;
+    line-height: $line-height-base;
+    color: $gray-500;
+    border-top: 1px solid $gray-800;
+
+    @include up($bp-md) {
+        border-top: 0;
+    }
 }
 </style>

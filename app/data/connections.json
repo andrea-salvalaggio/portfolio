@@ -1,16 +1,25 @@
 [
     {
         "id": "1",
+        "label": "Email",
         "url": "mailto:andrea.salvalaggio95@gmail.com"
     },
     {
         "id": "2",
-        "label": "LinkedIn",
-        "url": "https://linkedin.com/in/andrea-salvalaggio"
+        "label": "Download CV",
+        "url": "https://drive.google.com/file/d/1biO80QVibGtadjXwhWGQF7Z_Z8Qj4uLy/view?usp=sharing",
+        "text": "CV"
     },
     {
         "id": "3",
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/andrea-salvalaggio",
+        "icon": ["fa-brands", "linkedin-in"]
+    },
+    {
+        "id": "4",
         "label": "GitHub",
-        "url": "https://github.com/andrea-salvalaggio"
+        "url": "https://github.com/andrea-salvalaggio",
+        "icon": ["fa-brands", "github"]
     }
 ]

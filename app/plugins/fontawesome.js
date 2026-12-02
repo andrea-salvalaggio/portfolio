@@ -4,7 +4,9 @@ import { faFaceFrown } from '@fortawesome/free-solid-svg-icons'
 import {
   faFigma,
   faGitAlt,
+  faGithub,
   faJs,
+  faLinkedinIn,
   faLaravel,
   faPhp,
   faSass,
@@ -22,7 +24,7 @@ config.autoAddCss = false
 
 library.add(
   faFaceFrown,
-  faFigma, faGitAlt, faJs, faLaravel, faPhp, faSass, faVuejs,
+  faFigma, faGitAlt, faGithub, faJs, faLaravel, faLinkedinIn, faPhp, faSass, faVuejs,
   faNuxt
 )
 

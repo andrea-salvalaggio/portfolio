@@ -1,19 +1,19 @@
 <template>
-    <ul class="card-grid" data-carousel>
-        <li v-for="project in projects" :key="project.id">
+    <ul class="card-grid project-grid" data-carousel>
+        <li v-for="(project, i) in projects" :key="project.id">
             <a :href="project.url" :target="project.target" rel="noopener noreferrer"
-                class="project-card surface-card d-flex flex-column text-decoration-none" :style="{ '--accent': project.accent }">
+                class="project-card d-block text-decoration-none" :style="{ '--accent': project.accent }">
                 <div class="project-thumb">
-                    <NuxtImg format="webp" :src="project.image" alt="" width="520" height="312" sizes="100vw sm:270px"
-                        loading="lazy" decoding="async" class="project-image" />
+                    <NuxtImg format="webp" :src="project.image" :alt="project.description" width="540" height="405"
+                        sizes="360px sm:280px" :loading="i === 0 ? 'eager' : 'lazy'" :fetchpriority="i === 0 ? 'high' : 'auto'"
+                        decoding="async" class="project-image" />
+                    <span class="project-badge">{{ project.badge }}</span>
                 </div>
-                <div class="project-body">
-                    <h3 class="project-title mb-2">
-                        {{ project.title }}
-                        <span class="visually-hidden">(opens in a new tab)</span>
-                    </h3>
-                    <p class="project-description m-0">{{ project.description }}</p>
-                </div>
+                <h3 class="project-title">
+                    {{ project.title }}
+                    <span class="visually-hidden">(opens in a new tab)</span>
+                </h3>
+                <p class="project-subtitle m-0">{{ project.subtitle }}</p>
             </a>
         </li>
     </ul>
@@ -26,6 +26,8 @@
 interface Project {
     id: number
     title: string
+    subtitle: string
+    badge: string
     description: string
     image: string
     url: string
@@ -37,10 +39,14 @@ defineProps<{ projects: Project[] }>()
 </script>
 
 <style scoped lang="scss">
+.project-grid {
+    @include up($bp-sm) {
+        row-gap: $spacer-5;
+    }
+}
+
 .project-card {
-    height: 100%;
-    padding: $spacer-3;
-    transition: border-color 0.3s ease, box-shadow 0.4s ease, transform 160ms cubic-bezier(0.25, 1, 0.5, 1);
+    transition: transform 160ms cubic-bezier(0.25, 1, 0.5, 1);
 
     &:active {
         transform: scale(0.985);
@@ -48,10 +54,13 @@ defineProps<{ projects: Project[] }>()
 }
 
 .project-thumb {
-    aspect-ratio: 5 / 3;
+    position: relative;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: $radius-2;
-    background-color: $dark;
+    border: 1px solid $gray-800;
+    border-radius: $radius-3;
+    background-color: $gray-950;
+    transition: border-color 0.3s ease, box-shadow 0.4s ease;
 }
 
 .project-image {
@@ -61,29 +70,32 @@ defineProps<{ projects: Project[] }>()
     transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.project-body {
-    padding: $spacer-3 $spacer-1 $spacer-1;
+.project-badge {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 2px 9px;
+    font-size: 12px;
+    font-weight: $font-weight-regular;
+    line-height: 18px;
+    color: $primary;
+    border: 1px solid rgba($white, 0.12);
+    border-radius: $radius-pill;
+    background-color: rgba($black, 0.65);
 }
 
 .project-title {
-    @include serif-wide;
-
-    font-family: $font-serif;
-    font-size: 21px;
-    font-weight: $font-weight-regular;
-    line-height: 24px;
-    letter-spacing: 0.01em;
-    color: $light;
+    margin: $spacer-3 $spacer-0 2px;
+    font-size: 15px;
+    font-weight: $font-weight-medium;
+    line-height: 20px;
+    color: $primary;
 }
 
-.project-description {
-    display: -webkit-box;
-    overflow: hidden;
-    font-size: 16px;
-    line-height: 24px;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
+.project-subtitle {
+    font-size: 13px;
+    line-height: 18px;
+    color: $gray-500;
 }
 
 .carousel-dots {
@@ -93,7 +105,7 @@ defineProps<{ projects: Project[] }>()
 @include down($bp-sm) {
     .card-grid {
         display: flex;
-        gap: $spacer-2;
+        gap: $spacer-3;
         margin-inline: calc(var(--gutter) * -1);
         padding-inline: var(--gutter);
         overflow-x: auto;
@@ -137,8 +149,10 @@ defineProps<{ projects: Project[] }>()
 @media (hover: hover) and (pointer: fine) {
     .project-card:hover,
     .project-card:focus-visible {
-        border-color: color-mix(in srgb, var(--accent, #{$gray-700}) 55%, transparent);
-        box-shadow: 0 0 3rem 0 color-mix(in srgb, var(--accent, transparent) 18%, transparent);
+        .project-thumb {
+            border-color: color-mix(in srgb, var(--accent, #{$gray-700}) 55%, transparent);
+            box-shadow: 0 0 3rem 0 color-mix(in srgb, var(--accent, transparent) 18%, transparent);
+        }
 
         .project-image {
             transform: scale(1.04);

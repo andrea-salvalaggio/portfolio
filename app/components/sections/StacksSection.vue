@@ -49,7 +49,7 @@ import stacks from '~/data/stacks.json'
             }
 
             &:hover {
-                border-color: $gray-800;
+                border-color: $gray-750;
                 background-color: $surface;
 
                 &::before {
@@ -57,7 +57,7 @@ import stacks from '~/data/stacks.json'
                 }
 
                 .stack-icon {
-                    border-color: color-mix(in srgb, var(--tag-color) 45%, #{$gray-800});
+                    border-color: color-mix(in srgb, var(--tag-color) 45%, #{$gray-750});
                     box-shadow: 0 0 24px -4px color-mix(in srgb, var(--tag-color) 55%, transparent);
                 }
             }
@@ -68,7 +68,7 @@ import stacks from '~/data/stacks.json'
         gap: 10px;
         min-width: 0;
         padding: $spacer-2;
-        border-color: $gray-800;
+        border-color: $gray-750;
         border-radius: 10px;
         background-color: $surface;
 
@@ -101,7 +101,7 @@ import stacks from '~/data/stacks.json'
     height: 40px;
     font-size: $font-size-small;
     color: var(--tag-color);
-    border: 1px solid $gray-800;
+    border: 1px solid $gray-750;
     border-radius: $radius-2;
     background-color: $surface;
     transition: border-color 0.3s ease, box-shadow 0.4s ease;
