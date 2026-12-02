@@ -3,7 +3,6 @@
         <div class="container p-0">
             <LayoutSiteHeader as="p" />
             <LazySectionsAboutSections hydrate-never />
-            <LazySectionsExperiencesSection hydrate-never />
         </div>
     </div>
 </template>

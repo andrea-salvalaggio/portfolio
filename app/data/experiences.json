@@ -3,7 +3,7 @@
         "id": 1,
         "role": "Frontend Developer",
         "company": "Dataline",
-        "period": "2026 –",
+        "period": "2026 -",
         "current": true,
         "url": "https://www.linkedin.com/company/data-line-solutions/"
     },
@@ -11,7 +11,7 @@
         "id": 2,
         "role": "Web Designer",
         "company": "VG7 by Vampigroup S.r.l.",
-        "period": "2023 – 2026",
+        "period": "2023 - 2026",
         "url": "https://www.vg7.it/"
     },
     {
@@ -25,14 +25,14 @@
         "id": 4,
         "role": "Graphic Designer",
         "company": "Quellogiusto S.r.l.",
-        "period": "2019 – 2022",
+        "period": "2019 - 2022",
         "url": "https://www.quellogiusto.it/"
     },
     {
         "id": 5,
         "role": "Graphic Designer",
         "company": "Filmop International S.r.l.",
-        "period": "2014 – 2019",
+        "period": "2014 - 2019",
         "url": "https://www.filmop.com/"
     }
 ]
