@@ -1,21 +1,38 @@
 <template>
-    <a :href="href" class="btn-link" target="_blank" rel="noopener noreferrer">
-        {{ label }}
-        <span class="visually-hidden">(opens in a new tab)</span>
-        <img src="/img/icons/arrow-top-right.svg" width="8" height="8" class="btn-icon" alt="" aria-hidden="true" >
+    <a :href="href" class="btn-link btn-round" :class="{ 'btn-round--text': text }" v-bind="external ? { target: '_blank', rel: 'noopener noreferrer' } : {}" :title="label">
+        <span v-if="text" aria-hidden="true">{{ text }}</span>
+        <font-awesome-icon v-else :icon="icon" aria-hidden="true" />
+        <span class="visually-hidden">{{ label }}<template v-if="external"> (opens in a new tab)</template></span>
     </a>
 </template>
 
 <script setup lang="ts">
-defineProps<{
+// "text" puts a short label in the circle, for links without a recognisable icon
+const props = defineProps<{
     href: string
     label: string
+    icon?: string[]
+    text?: string
 }>()
+
+// mailto opens the mail app, not a new tab
+const external = !props.href.startsWith('mailto:')
 </script>
 
 <style scoped lang="scss">
-.btn-icon {
-    margin-left: $spacer-1;
-    transform: scale(1.35);
+.btn-round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacer-2;
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
+    border-radius: 50%;
+}
+
+.btn-round--text {
+    font-size: 14px;
+    font-weight: $font-weight-medium;
 }
 </style>

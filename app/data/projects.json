@@ -2,6 +2,8 @@
     {
         "id": 1,
         "title": "Cairn",
+        "subtitle": "iPhone wallpaper that grows over time",
+        "badge": "Live",
         "description": "A free iPhone Lock Screen wallpaper that grows one stone at a time: for your life, your anniversary or your goal.",
         "image": "/img/projects/cairn-cover.jpg",
         "accent": "#FF9F0A",
@@ -11,6 +13,8 @@
     {
         "id": 2,
         "title": "Bento Portfolio",
+        "subtitle": "My portfolio as a bento grid",
+        "badge": "Live",
         "description": "A bento grid take on my portfolio, built with Nuxt and Tailwind to present projects, links and availability in a single view.",
         "image": "/img/projects/bento-portfolio.jpg",
         "accent": "#3B6BFF",
@@ -20,6 +24,8 @@
     {
         "id": 3,
         "title": "Deliveboo",
+        "subtitle": "Food delivery web app",
+        "badge": "GitHub",
         "description": "Deliveboo is a food delivery web app that allows customers to order food from their favorite restaurant without registration.",
         "image": "/img/projects/deliveboo-cover.jpg",
         "accent": "#FF8E00",

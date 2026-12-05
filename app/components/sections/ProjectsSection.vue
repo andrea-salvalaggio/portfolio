@@ -1,6 +1,5 @@
 <template>
     <section id="projects" class="projects-section page-section reveal">
-        <h2 class="section-label">Projects</h2>
         <UiProjectList :projects="projects" />
     </section>
 </template>

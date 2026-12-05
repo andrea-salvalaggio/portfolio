@@ -7,7 +7,8 @@
             "fa-brands",
             "fa-vuejs"
         ],
-        "color": "#42B883"
+        "color": "#42B883",
+        "category": "Code"
     },
     {
         "id": "2",
@@ -17,7 +18,8 @@
             "fac",
             "nuxt"
         ],
-        "color": "#00DC82"
+        "color": "#00DC82",
+        "category": "Code"
     },
     {
         "id": "4",
@@ -27,7 +29,8 @@
             "fa-brands",
             "fa-js"
         ],
-        "color": "#F7DF1E"
+        "color": "#F7DF1E",
+        "category": "Code"
     },
     {
         "id": "5",
@@ -37,7 +40,8 @@
             "fa-brands",
             "fa-sass"
         ],
-        "color": "#CC6699"
+        "color": "#CC6699",
+        "category": "Code"
     },
     {
         "id": "7",
@@ -47,7 +51,8 @@
             "fa-brands",
             "fa-figma"
         ],
-        "color": "#F24E1E"
+        "color": "#F24E1E",
+        "category": "Design"
     },
     {
         "id": "8",
@@ -57,7 +62,8 @@
             "fa-brands",
             "fa-git-alt"
         ],
-        "color": "#F05032"
+        "color": "#F05032",
+        "category": "Workflow"
     },
     {
         "id": "9",
@@ -67,7 +73,8 @@
             "fa-brands",
             "fa-php"
         ],
-        "color": "#8892BF"
+        "color": "#8892BF",
+        "category": "Code"
     },
     {
         "id": "10",
@@ -77,6 +84,49 @@
             "fa-brands",
             "fa-laravel"
         ],
-        "color": "#FF2D20"
+        "color": "#FF2D20",
+        "category": "Code"
+    },
+    {
+        "id": "11",
+        "label": "VS Code",
+        "description": "Code editor",
+        "icon": [
+            "fac",
+            "vscode"
+        ],
+        "color": "#007ACC",
+        "category": "Workflow"
+    },
+    {
+        "id": "12",
+        "label": "Vercel",
+        "description": "Deploy & hosting",
+        "icon": [
+            "fac",
+            "vercel"
+        ],
+        "category": "Workflow"
+    },
+    {
+        "id": "13",
+        "label": "Notion",
+        "description": "Notes & planning",
+        "icon": [
+            "fac",
+            "notion"
+        ],
+        "category": "Workflow"
+    },
+    {
+        "id": "14",
+        "label": "Claude Code",
+        "description": "Coding assistant",
+        "icon": [
+            "fac",
+            "claude"
+        ],
+        "color": "#D97757",
+        "category": "AI"
     }
 ]

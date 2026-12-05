@@ -1,7 +1,7 @@
 <template>
     <section class="hero-section">
         <div class="container p-0">
-            <LayoutSiteHeader dock />
+            <LayoutSiteHeader />
             <div>
                 <p class="hero-title mb-3">
                     <span class="visually-hidden">{{ PHRASES[1] }}</span>
@@ -18,8 +18,8 @@
                     responsive interfaces, combining aesthetics with clean and maintainable code.
                 </p>
                 <div class="hero-links enter" style="--i: 2">
-                    <UiLinkButton :href="CV_URL" label="Download CV" />
-                    <UiLinkButton v-for="link in socials" :key="link.id" :href="link.url" :label="link.label" />
+                    <UiLinkButton v-for="link in connections" :key="link.id" :href="link.url" :label="link.label" :icon="link.icon" :text="link.text"
+                        :class="{ 'd-lg-none': link.url.startsWith('mailto:') }" />
                 </div>
             </div>
         </div>
@@ -29,9 +29,7 @@
 <script setup lang="ts">
 import connections from '~/data/connections.json'
 
-const CV_URL = 'https://drive.google.com/file/d/1biO80QVibGtadjXwhWGQF7Z_Z8Qj4uLy/view?usp=sharing'
-
-const socials = connections.filter((connection) => !connection.url.startsWith('mailto:'))
+// Email sits in this row below lg, where the header Email button is hidden
 
 // A draft is typed, held and deleted, then the headline is typed
 const PHRASES = ['Hi, I’m Andrea!', 'I design it. Then I build it.']
@@ -178,30 +176,13 @@ const phrases = [draftChars, headlineChars]
 }
 
 .hero-description {
-    font-size: 16px;
-    line-height: 24px;
+    font-size: 18px;
+    line-height: 28px;
 }
 
 .hero-links {
     display: flex;
-    flex-wrap: wrap;
-    gap: $spacer-2;
-
-    @include down($bp-sm) {
-        display: grid;
-        grid-template-columns: 1fr;
-
-        :deep(.btn-link) {
-            justify-content: space-between;
-            height: 52px;
-            padding-inline: $spacer;
-            font-size: 16px;
-        }
-
-        :deep(.btn-icon) {
-            transform: scale(1.6);
-        }
-    }
+    gap: $spacer;
 }
 
 @media (prefers-reduced-motion: reduce) {
