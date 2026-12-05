@@ -51,17 +51,14 @@ const active = computed(() => pages.findIndex((page) => page.to === (route.path.
     padding: 4px;
     border: 1px solid rgba($white, 0.1);
     border-radius: $radius-pill;
-    background:
-        linear-gradient(135deg, rgba($white, 0.1) 0%, rgba($white, 0.02) 40%, rgba($white, 0) 60%, rgba($white, 0.05) 100%),
-        rgba(14, 14, 16, 0.42);
     box-shadow:
         0 10px 30px rgba($black, 0.45),
-        inset 1px 1px 0 rgba($white, 0.28),
+        inset 1px 1px 0 rgba($white, 0.1),
         inset -1px -1px 0 rgba($white, 0.06),
         inset 0 -10px 18px rgba($black, 0.25),
-        inset 0 8px 14px rgba($white, 0.04);
+        inset 0 8px 14px rgba($white, 0.02);
     -webkit-backdrop-filter: blur(6px) saturate(170%) brightness(0.8);
-    backdrop-filter: blur(6px) saturate(170%) brightness(0.8);
+    backdrop-filter: blur(6px) saturate(170%) brightness(0.6);
 
     @include up($bp-lg) {
         display: none;
@@ -73,7 +70,7 @@ const active = computed(() => pages.findIndex((page) => page.to === (route.path.
     inset: 4px auto 4px 4px;
     width: calc((100% - 8px) / 3);
     border-radius: $radius-pill;
-    background-color: rgba($white, 0.08);
+    background-color: rgba($white, 0.1);
     transform: translateX(calc(var(--active) * 100%));
     transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s ease;
 
@@ -109,7 +106,7 @@ const active = computed(() => pages.findIndex((page) => page.to === (route.path.
     }
 
     &.router-link-exact-active {
-        color: $white;
+        color: $blue;
     }
 
     @media (prefers-reduced-motion: reduce) {

@@ -20,7 +20,7 @@ const active = computed(() => pages.findIndex((page) => page.to === (route.path.
 <style scoped lang="scss">
 .sidebar-nav {
     position: fixed;
-    top: 9rem;
+    top: $spacer-8;
     left: max(#{$spacer-5}, calc(50% - 640px + #{$spacer-4}));
     z-index: 10;
     display: none;
@@ -40,7 +40,6 @@ const active = computed(() => pages.findIndex((page) => page.to === (route.path.
     height: 7px;
     border-radius: 50%;
     background-color: $blue;
-    box-shadow: 0 0 0 4px rgba($blue, 0.2);
     translate: 0 calc(-50% + var(--active) * (22px + #{$spacer-1}));
     transition: translate 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease;
 

@@ -20,7 +20,7 @@
                 <span class="nav-cta-spin" aria-hidden="true" />
                 <a :href="contactUrl" class="nav-cta">
                     <img src="/img/icons/mail.svg" width="18" height="18" class="nav-cta-icon" alt="" aria-hidden="true">
-                    Email
+                    Email me
                 </a>
             </span>
         </div>

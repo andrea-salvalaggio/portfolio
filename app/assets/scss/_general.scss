@@ -93,10 +93,11 @@ h1 {
 .page-shell {
     --gutter: #{$spacer-4};
 
-    padding: $spacer-6 var(--gutter);
+    padding: $spacer-8 var(--gutter);
 
     @include down($bp-sm) {
         --gutter: #{$spacer + $spacer-1};
+        padding-top: $spacer-6;
     }
 
     @include down($bp-compact) {
@@ -106,7 +107,7 @@ h1 {
 
 ::selection {
     color: $white;
-    background-color: rgba($blue, 0.45);
+    background-color: rgba($blue, 0.5);
 }
 
 .img-profile {
