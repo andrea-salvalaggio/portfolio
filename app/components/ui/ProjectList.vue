@@ -104,6 +104,7 @@ defineProps<{ projects: Project[] }>()
 
 @include down($bp-sm) {
     .card-grid {
+        position: relative;
         display: flex;
         gap: $spacer-3;
         margin-inline: calc(var(--gutter) * -1);
