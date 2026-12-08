@@ -32,7 +32,7 @@ const external = !props.href.startsWith('mailto:')
 }
 
 .btn-round--text {
-    font-size: 14px;
-    font-weight: $font-weight-medium;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
 }
 </style>
