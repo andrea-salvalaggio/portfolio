@@ -1,7 +1,7 @@
 <template>
     <div class="tab-fade" aria-hidden="true" />
     <nav class="tab-bar" aria-label="Main" :style="{ '--active': active }">
-        <span class="tab-thumb" :class="{ 'is-hidden': active < 0 }" aria-hidden="true" />
+        <span class="tab-thumb" :class="{ 'is-hidden': active < 0, 'is-back': back }" aria-hidden="true" />
         <NuxtLink v-for="page in pages" :key="page.to" :to="page.to" class="tab-link">
             <svg width="26" height="26" viewBox="0 0 24 24" class="tab-icon" aria-hidden="true">
                 <path v-for="d in page.fill" :key="d" :d="d" class="tab-icon-fill" />
@@ -22,6 +22,10 @@ const pages = [
 
 const route = useRoute()
 const active = computed(() => pages.findIndex((page) => page.to === (route.path.replace(/\/$/, '') || '/')))
+
+// The edge facing the clicked tab leads and the other trails, so the thumb stretches toward its target
+const back = ref(false)
+watch(active, (to, from) => { back.value = to < from })
 </script>
 
 <style scoped lang="scss">
@@ -66,13 +70,22 @@ const active = computed(() => pages.findIndex((page) => page.to === (route.path.
 }
 
 .tab-thumb {
+    --step: calc((100% - 8px) / 3);
+    --lead: 240ms cubic-bezier(0.34, 1.3, 0.64, 1);
+    --trail: 320ms cubic-bezier(0.6, 0, 0.2, 1) 40ms;
+
     position: absolute;
-    inset: 4px auto 4px 4px;
-    width: calc((100% - 8px) / 3);
+    top: 4px;
+    right: calc(4px + (2 - var(--active)) * var(--step));
+    bottom: 4px;
+    left: calc(4px + var(--active) * var(--step));
     border-radius: $radius-pill;
     background-color: rgba($white, 0.1);
-    transform: translateX(calc(var(--active) * 100%));
-    transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s ease;
+    transition: right var(--lead), left var(--trail), opacity 0.2s ease;
+
+    &.is-back {
+        transition: left var(--lead), right var(--trail), opacity 0.2s ease;
+    }
 
     &.is-hidden {
         opacity: 0;
@@ -106,7 +119,7 @@ const active = computed(() => pages.findIndex((page) => page.to === (route.path.
     }
 
     &.router-link-exact-active {
-        color: $blue;
+        color: $blue-bright;
     }
 
     @media (prefers-reduced-motion: reduce) {
